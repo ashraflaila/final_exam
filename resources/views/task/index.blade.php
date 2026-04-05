@@ -12,10 +12,10 @@
 <div class="container-fluid">
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title">Tasks list</h3>
+            <h3 class="card-title">Tasks</h3>
             <div class="card-tools">
-                <a href="{{ route('tasks.trashed') }}" class="btn btn-secondary btn-sm">Archived</a>
-                <a href="{{ route('tasks.create') }}" class="btn btn-primary btn-sm">Add task</a>
+                <a href="{{ route('tasks.trashed') }}" class="btn btn-secondary btn-sm mr-1">Archived</a>
+                <a href="{{ route('tasks.create') }}" class="btn btn-primary btn-sm">Add Task</a>
             </div>
         </div>
 
@@ -39,19 +39,19 @@
                         <td>{{ $task->id }}</td>
                         <td>{{ $task->title }}</td>
                         <td>
-                            <span style="display:inline-block;width:12px;height:12px;background:{{ $task->category->color ?? '#ccc' }};vertical-align:middle;border:1px solid #999;"></span>
-                            {{ $task->category->name ?? '-' }}
+                            <span style="display:inline-block;width:10px;height:10px;border:1px solid #999;vertical-align:middle;background-color:{{ $task->category->color ?? '#ccc' }};"></span>
+                            {{ $task->category->name ?? 'N/A' }}
                         </td>
-                        <td>{{ $task->user->name ?? '-' }}</td>
+                        <td>{{ $task->user->name ?? 'N/A' }}</td>
                         <td>
                             @if($task->status == 'completed')
-                                <span class="badge badge-success">done</span>
+                                <span class="badge badge-success">Completed</span>
                             @else
-                                <span class="badge badge-warning">pending</span>
+                                <span class="badge badge-warning">Pending</span>
                             @endif
                         </td>
                         <td>
-                            <a href="{{ route('tasks.edit', $task->id) }}" class="btn btn-sm btn-primary">Edit</a>
+                            <a href="{{ route('tasks.edit', $task->id) }}" class="btn btn-sm btn-warning">Edit</a>
                             <button type="button" onclick="confirmDestroy({{ $task->id }}, this)" class="btn btn-sm btn-danger">Delete</button>
                         </td>
                     </tr>
@@ -60,7 +60,7 @@
             </table>
             </div>
             @else
-            <p class="p-3 mb-0">No tasks yet. Press Add task.</p>
+            <p class="p-3 mb-0 text-muted">No tasks yet. Click Add Task to create one.</p>
             @endif
         </div>
     </div>
@@ -75,7 +75,7 @@ function confirmDestroy(id, btn) {
         text: "The task will be moved to archive.",
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#ee5a6f',
+        confirmButtonColor: '#3085d6',
         cancelButtonColor: '#6c757d',
         confirmButtonText: 'Yes, archive it!'
     }).then((result) => {

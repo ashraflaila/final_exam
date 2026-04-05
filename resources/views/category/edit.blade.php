@@ -14,7 +14,7 @@
         <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Edit category</h3>
+                    <h3 class="card-title">Edit Category</h3>
                 </div>
 
                 <div class="card-body">
@@ -29,20 +29,21 @@
                         @csrf
 
                         <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" class="form-control" value="{{ $category->name }}">
+                            <label for="name">Category Name</label>
+                            <input type="text" id="name" class="form-control"
+                                value="{{ $category->name }}" placeholder="Enter category name">
                         </div>
 
                         <div class="form-group">
                             <label for="color">Color</label>
                             <div>
-                                <input type="color" id="color" value="{{ $category->color }}" style="width:50px;height:32px;padding:0;border:1px solid #ccc;">
-                                <span id="color_value">{{ $category->color }}</span>
+                                <input type="color" id="color" value="{{ $category->color }}">
+                                <span id="color_value" class="text-muted">{{ $category->color }}</span>
                             </div>
                         </div>
 
                         <button type="button" onclick="performUpdate({{ $category->id }})" class="btn btn-primary">Update</button>
-                        <a href="{{ route('categories.index') }}" class="btn btn-secondary">Cancel</a>
+                        <a href="{{ route('categories.index') }}" class="btn btn-secondary">Back</a>
 
                     </form>
                 </div>

@@ -12,9 +12,9 @@
 <div class="container-fluid">
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title">Archived tasks</h3>
+            <h3 class="card-title">Archived Tasks</h3>
             <div class="card-tools">
-                <a href="{{ route('tasks.index') }}" class="btn btn-secondary btn-sm">Back to list</a>
+                <a href="{{ route('tasks.index') }}" class="btn btn-secondary btn-sm">Back to Tasks</a>
             </div>
         </div>
 
@@ -28,7 +28,7 @@
                         <th>Title</th>
                         <th>Category</th>
                         <th>Owner</th>
-                        <th>Deleted at</th>
+                        <th>Deleted At</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -38,14 +38,14 @@
                         <td>{{ $task->id }}</td>
                         <td>{{ $task->title }}</td>
                         <td>
-                            <span style="display:inline-block;width:12px;height:12px;background:{{ $task->category->color ?? '#ccc' }};vertical-align:middle;border:1px solid #999;"></span>
-                            {{ $task->category->name ?? '-' }}
+                            <span style="display:inline-block;width:10px;height:10px;border:1px solid #999;vertical-align:middle;background-color:{{ $task->category->color ?? '#ccc' }};"></span>
+                            {{ $task->category->name ?? 'N/A' }}
                         </td>
-                        <td>{{ $task->user->name ?? '-' }}</td>
+                        <td>{{ $task->user->name ?? 'N/A' }}</td>
                         <td>{{ $task->deleted_at->format('Y-m-d H:i') }}</td>
                         <td>
                             <button type="button" onclick="restoreTask({{ $task->id }}, this)" class="btn btn-sm btn-success">Restore</button>
-                            <button type="button" onclick="forceDeleteTask({{ $task->id }}, this)" class="btn btn-sm btn-danger">Delete forever</button>
+                            <button type="button" onclick="forceDeleteTask({{ $task->id }}, this)" class="btn btn-sm btn-danger">Delete Forever</button>
                         </td>
                     </tr>
                     @endforeach
@@ -53,7 +53,7 @@
             </table>
             </div>
             @else
-            <p class="p-3 mb-0">Nothing in archive.</p>
+            <p class="p-3 mb-0 text-muted">Archive is empty. No deleted tasks.</p>
             @endif
         </div>
     </div>
@@ -92,7 +92,7 @@ function restoreTask(id, btn) {
 function forceDeleteTask(id, btn) {
     Swal.fire({
         title: 'Permanently delete?',
-        text: "This action cannot be undone! The task will be gone forever.",
+        text: "This action cannot be undone!",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#dc3545',

@@ -14,7 +14,9 @@
         <div class="card-header">
             <h3 class="card-title">Categories</h3>
             <div class="card-tools">
-                <a href="{{ route('categories.create') }}" class="btn btn-primary btn-sm">Add category</a>
+                <a href="{{ route('categories.create') }}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i> Add Category
+                </a>
             </div>
         </div>
 
@@ -35,7 +37,7 @@
                         <td>{{ $cat->id }}</td>
                         <td>{{ $cat->name }}</td>
                         <td>
-                            <span style="display:inline-block;width:14px;height:14px;background:{{ $cat->color }};border:1px solid #333;vertical-align:middle;"></span>
+                            <span style="display:inline-block;width:14px;height:14px;border:1px solid #ccc;vertical-align:middle;background-color:{{ $cat->color }};"></span>
                             {{ $cat->color }}
                         </td>
                         <td>
@@ -48,7 +50,7 @@
                 </tbody>
             </table>
             @else
-            <p class="p-3 mb-0">No categories. Add one from the button above.</p>
+            <p class="p-3 mb-0 text-muted">No categories yet. Click Add Category to create one.</p>
             @endif
         </div>
     </div>
@@ -63,7 +65,7 @@ function confirmDestroy(id, btn) {
         text: "You won't be able to revert this!",
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#667eea',
+        confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
         confirmButtonText: 'Yes, delete it!'
     }).then((result) => {

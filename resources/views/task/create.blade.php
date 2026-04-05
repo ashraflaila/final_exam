@@ -14,7 +14,7 @@
         <div class="col-md-9">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">New task</h3>
+                    <h3 class="card-title">Add New Task</h3>
                 </div>
 
                 <div class="card-body">
@@ -27,56 +27,46 @@
                     <form id="create_form">
                         @csrf
 
-                        <div class="row">
-                            <div class="col-md-8">
-                                <div class="form-group">
-                                    <label for="title">Title</label>
-                                    <input type="text" id="title" class="form-control" placeholder="task title">
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="status">Status</label>
-                                    <select id="status" class="form-control">
-                                        <option value="pending">Pending</option>
-                                        <option value="completed">Completed</option>
-                                    </select>
-                                </div>
-                            </div>
+                        <div class="form-group">
+                            <label for="title">Task Title</label>
+                            <input type="text" id="title" class="form-control" placeholder="Enter task title">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" class="form-control">
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                            </select>
                         </div>
 
                         <div class="form-group">
                             <label for="description">Description</label>
-                            <textarea id="description" class="form-control" rows="4" placeholder="write here..."></textarea>
+                            <textarea id="description" class="form-control" rows="4" placeholder="Enter task description"></textarea>
                         </div>
 
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="category_id">Category</label>
-                                    <select id="category_id" class="form-control">
-                                        <option value="">choose...</option>
-                                        @foreach($categories as $cat)
-                                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="user_id">User</label>
-                                    <select id="user_id" class="form-control">
-                                        <option value="">choose...</option>
-                                        @foreach($users as $user)
-                                            <option value="{{ $user->id }}">{{ $user->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
+                        <div class="form-group">
+                            <label for="category_id">Category</label>
+                            <select id="category_id" class="form-control">
+                                <option value="">-- Select Category --</option>
+                                @foreach($categories as $cat)
+                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="user_id">Assign To</label>
+                            <select id="user_id" class="form-control">
+                                <option value="">-- Select User --</option>
+                                @foreach($users as $user)
+                                    <option value="{{ $user->id }}">{{ $user->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
 
                         <button type="button" onclick="performStore()" class="btn btn-primary">Save</button>
-                        <a href="{{ route('tasks.index') }}" class="btn btn-secondary">Cancel</a>
+                        <a href="{{ route('tasks.index') }}" class="btn btn-secondary">Back</a>
                     </form>
                 </div>
             </div>
